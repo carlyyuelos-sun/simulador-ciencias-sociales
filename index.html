@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador Interactivo de Ciencias Sociales</title>
+  <style>
+    :root{
+      --bg:#eef6ff;
+      --card:#ffffff;
+      --primary:#1e90ff;
+      --secondary:#00c897;
+      --accent:#f9ca24;
+      --danger:#ff6b6b;
+    }
+    body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:linear-gradient(120deg,#dff9fb,#c7ecee)}
+    header{background:linear-gradient(90deg,var(--primary),var(--secondary));color:#fff;padding:1.5rem;text-align:center}
+    header h1{margin:0;font-size:2rem}
+    nav{display:flex;gap:1rem;justify-content:center;background:#ffffffcc;padding:0.7rem;flex-wrap:wrap}
+    nav button{padding:0.7rem 1.2rem;border:none;border-radius:20px;cursor:pointer;font-weight:bold;background:var(--accent)}
+    nav button:hover{background:var(--secondary);color:#fff;transform:scale(1.05)}
+    main{padding:1rem;display:grid;grid-template-columns:1fr;gap:1.2rem}
+    .card{background:var(--card);border-radius:18px;padding:1.2rem;box-shadow:0 8px 20px rgba(0,0,0,.15);animation:fade 0.6s}
+    @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+    .hidden{display:none}
+    .map{display:grid;grid-template-columns:repeat(3,1fr);gap:0.7rem;margin-top:1rem}
+    .zone{padding:1.2rem;border-radius:16px;cursor:pointer;text-align:center;color:#fff;font-weight:bold}
+    .zone:nth-child(1){background:#6a89cc}
+    .zone:nth-child(2){background:#78e08f}
+    .zone:nth-child(3){background:#f6b93b}
+    .zone:hover{transform:scale(1.05)}
+    .infoBox{margin-top:1rem;background:#f1f2f6;padding:1rem;border-radius:12px}
+    select,button{margin-top:0.7rem}
+    select{padding:0.5rem;border-radius:10px}
+    .timeline{display:flex;overflow-x:auto;gap:1rem;padding-bottom:0.5rem}
+    .event{min-width:220px;background:#f8f9fa;border-radius:16px;padding:1rem;border-top:6px solid var(--primary)}
+    .event h4{margin:0;color:var(--primary)}
+    .quiz button{display:block;margin:0.5rem 0;padding:0.6rem;border-radius:14px;border:none;background:#dfe6e9;font-weight:bold}
+    .quiz button:hover{background:var(--secondary);color:#fff}
+    footer{text-align:center;font-size:0.9rem;color:#333;padding:1rem}
+  </style>
+</head>
+<body>
+<header>
+  <h1>🌎 Simulador Interactivo de Ciencias Sociales</h1>
+  <p>6to de Primaria · Aprende explorando, decidiendo y jugando</p>
+</header>
+
+<nav>
+  <button onclick="showSection('explorar')">🗺️ Regiones</button>
+  <button onclick="showSection('simular')">🏛️ Gobierno</button>
+  <button onclick="showSection('linea')">⏳ Historia</button>
+  <button onclick="showSection('evaluar')">📝 Evaluación</button>
+</nav>
+
+<main>
+  <section id="explorar" class="card">
+    <h2>Exploración del territorio boliviano</h2>
+    <p>Bolivia se organiza en regiones con características geográficas, culturales y económicas distintas.</p>
+    <div class="map">
+      <div class="zone" onclick="info('Occidente','Zona andina con montañas, altiplano, culturas originarias y sede de gobierno. Actividades: minería y comercio.')">Occidente</div>
+      <div class="zone" onclick="info('Valles','Región de clima templado, fértil para la agricultura. Producción de alimentos y ciudades intermedias.')">Valles</div>
+      <div class="zone" onclick="info('Oriente','Llanos y Amazonía. Gran biodiversidad, agricultura extensiva y recursos naturales.')">Oriente</div>
+    </div>
+    <div id="infoBox" class="infoBox">👉 Haz clic en una región para ver información.</div>
+  </section>
+
+  <section id="simular" class="card hidden">
+    <h2>Simulación: Autoridades municipales</h2>
+    <p>Eres parte del gobierno municipal. Decide cómo usar el presupuesto y observa qué sucede en tu municipio.</p>
+    <label>¿En qué invertirías?</label><br>
+    <select id="decision">
+      <option value="educacion">📚 Educación</option>
+      <option value="salud">🏥 Salud</option>
+      <option value="infraestructura">🏗️ Infraestructura</option>
+      <option value="medioambiente">🌱 Medio ambiente</option>
+    </select><br>
+    <button onclick="simulate()">Simular decisión</button>
+    <div id="resultSim" class="infoBox"></div>
+  </section>
+
+  <section id="linea" class="card hidden">
+    <h2>Momentos importantes de la historia de Bolivia</h2>
+    <div class="timeline">
+      <div class="event"><h4>1825</h4>Independencia y nacimiento del Estado boliviano.</div>
+      <div class="event"><h4>1952</h4>Revolución Nacional: voto universal y reforma educativa.</div>
+      <div class="event"><h4>2009</h4>Nueva Constitución Política del Estado Plurinacional.</div>
+      <div class="event"><h4>Actualidad</h4>Participación ciudadana y autonomías.</div>
+    </div>
+  </section>
+
+  <section id="evaluar" class="card hidden">
+    <h2>Evaluación interactiva</h2>
+    <p>Lee con atención y selecciona la respuesta correcta:</p>
+
+    <div class="quiz">
+      <p><strong>1. ¿Quién administra un municipio?</strong></p>
+      <button onclick="quizResult(1,false)">Gobierno central</button>
+      <button onclick="quizResult(1,true)">Gobierno municipal</button>
+      <button onclick="quizResult(1,false)">Gobierno departamental</button>
+
+      <p><strong>2. ¿Cuál es una función principal del gobierno municipal?</strong></p>
+      <button onclick="quizResult(2,true)">Administrar servicios básicos</button>
+      <button onclick="quizResult(2,false)">Dirigir al país</button>
+      <button onclick="quizResult(2,false)">Crear leyes nacionales</button>
+
+      <p><strong>3. ¿Qué región de Bolivia se caracteriza por el altiplano?</strong></p>
+      <button onclick="quizResult(3,true)">Occidente</button>
+      <button onclick="quizResult(3,false)">Oriente</button>
+      <button onclick="quizResult(3,false)">Valles</button>
+
+      <p><strong>4. ¿Por qué es importante cuidar el medio ambiente?</strong></p>
+      <button onclick="quizResult(4,true)">Para proteger recursos y el futuro</button>
+      <button onclick="quizResult(4,false)">Solo por estética</button>
+      <button onclick="quizResult(4,false)">No es importante</button>
+
+      <p><strong>5. ¿Qué ocurrió en Bolivia en el año 2009?</strong></p>
+      <button onclick="quizResult(5,false)">La independencia</button>
+      <button onclick="quizResult(5,true)">Se aprobó la nueva Constitución</button>
+      <button onclick="quizResult(5,false)">La Revolución Nacional</button>
+    </div>
+
+    <div id="quizResult" class="infoBox">👉 Responde las preguntas para evaluar tu aprendizaje.</div>
+  </section>
+</main>
+
+<footer>
+  ✨ Simulador educativo · Aprender Ciencias Sociales es comprender la vida en sociedad ✨
+</footer>
+
+<script>
+  function showSection(id){
+    document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+  }
+
+  function info(title,text){
+    document.getElementById('infoBox').innerHTML = `<strong>${title}:</strong> ${text}`;
+  }
+
+  function simulate(){
+    const d = document.getElementById('decision').value;
+    let msg = '';
+    if(d === 'educacion') msg = '📚 Mejora la calidad educativa y aumenta la asistencia escolar.';
+    if(d === 'salud') msg = '🏥 Mejora la atención médica y el bienestar de la población.';
+    if(d === 'infraestructura') msg = '🏗️ Mejores caminos, transporte y comercio local.';
+    if(d === 'medioambiente') msg = '🌱 Protección de la naturaleza y calidad de vida futura.';
+    document.getElementById('resultSim').innerText = msg;
+  }
+
+  // ---- EVALUACIÓN ----
+  let score = 0;
+  let answered = {};
+
+  function quizResult(question, correct){
+    if(answered[question]) return;
+    answered[question] = true;
+
+    if(correct){
+      score++;
+      document.getElementById('quizResult').innerText = '✅ Respuesta correcta. Puntaje: ' + score + '/5';
+    } else {
+      document.getElementById('quizResult').innerText = '❌ Respuesta incorrecta. Puntaje: ' + score + '/5';
+    }
+
+    if(Object.keys(answered).length === 5){
+      document.getElementById('quizResult').innerText = '🎉 Evaluación finalizada. Puntaje total: ' + score + '/5';
+    }
+  }
+</script>
+</body>
+</html>
